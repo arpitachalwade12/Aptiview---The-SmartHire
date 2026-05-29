@@ -1,0 +1,803 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AptiView</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================================================
+   ONLINE EXAM SYSTEM — Full Redesign
+   Dark theme · Neon green accent · Syne + DM Sans
+   ================================================ */
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --bg-base: #070b14;
+        --bg-surface: #0d1117;
+        --bg-card: #111827;
+        --bg-card-hover: #141f2e;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-green: rgba(0, 255, 149, 0.2);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+        --radius-card: 18px;
+        --radius-btn: 10px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-base);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ================= NAVBAR ================= */
+
+      .navbar {
+        width: 100%;
+        padding: 16px 48px;
+        background: rgba(7, 11, 20, 0.92);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0, 255, 149, 0.1);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.3px;
+      }
+
+      .menu {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+
+      .menu a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 18px;
+        border-radius: 8px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+        font-family: var(--font-body);
+      }
+
+      .menu a:hover {
+        color: var(--green);
+        background: rgba(0, 255, 149, 0.08);
+      }
+
+      /* ================= SLIDER ================= */
+
+      .slider {
+        margin-top: 57px;
+        width: 100%;
+        height: 540px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .slides {
+        display: flex;
+        width: 300%;
+        height: 100%;
+        animation: slide 15s infinite;
+      }
+
+      .slide {
+        width: 33.333%;
+        height: 540px;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .slide img {
+        width: 33.333%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: brightness(0.38) saturate(0.7);
+      }
+
+      /* Subtle grid overlay */
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 149, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.03) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(7, 11, 20, 0.25) 0%,
+          rgba(7, 11, 20, 0.72) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 0 40px;
+        z-index: 1;
+      }
+
+      .slide-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 16px;
+        background: rgba(0, 255, 149, 0.1);
+        border: 1px solid rgba(0, 255, 149, 0.28);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--green);
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        font-family: var(--font-body);
+      }
+
+      .slide-badge span {
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse-dot 1.8s ease-in-out infinite;
+      }
+
+      .overlay h1 {
+        font-family: var(--font-display);
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1.12;
+        margin-bottom: 14px;
+        letter-spacing: -1.5px;
+        color: var(--text-primary);
+      }
+
+      .overlay h1 em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .overlay p {
+        font-size: 16px;
+        color: var(--text-secondary);
+        max-width: 480px;
+        line-height: 1.7;
+      }
+
+      /* Slide dots indicator */
+      .slider-dots {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.25);
+        transition: all 0.3s;
+      }
+
+      .dot.active {
+        width: 24px;
+        border-radius: 4px;
+        background: var(--green);
+      }
+
+      /* ================= STATS STRIP ================= */
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: rgba(5, 8, 16, 0.98);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat-item {
+        padding: 34px 20px;
+        text-align: center;
+        border-right: 1px solid var(--border);
+        transition: background 0.2s;
+      }
+
+      .stat-item:last-child {
+        border-right: none;
+      }
+
+      .stat-item:hover {
+        background: rgba(0, 255, 149, 0.03);
+      }
+
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* ================= FEATURES ================= */
+
+      .features {
+        padding: 90px 50px;
+        background: var(--bg-surface);
+        text-align: center;
+      }
+
+      .section-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        color: var(--green);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        font-family: var(--font-body);
+      }
+
+      .features h2 {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+      }
+
+      .features .subtitle {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 56px;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 32px 26px;
+        border-radius: var(--radius-card);
+        transition:
+          transform 0.28s ease,
+          border-color 0.28s ease,
+          background 0.28s ease,
+          box-shadow 0.28s ease;
+        position: relative;
+        overflow: hidden;
+        text-align: left;
+        cursor: default;
+      }
+
+      /* top glow line */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--green),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+      }
+
+      /* bottom ambient glow */
+      .card::after {
+        content: "";
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 80px;
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 149, 0.12),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        border-color: var(--border-green);
+        background: var(--bg-card-hover);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      }
+
+      .card:hover::before,
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .card-icon.green {
+        background: rgba(0, 255, 149, 0.1);
+      }
+      .card-icon.blue {
+        background: rgba(0, 212, 255, 0.1);
+      }
+      .card-icon.purple {
+        background: rgba(139, 92, 246, 0.1);
+      }
+      .card-icon.amber {
+        background: rgba(245, 158, 11, 0.1);
+      }
+
+      .card h3 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+
+      /* ================= FOOTER ================= */
+
+      .footer {
+        background: #050810;
+        padding: 30px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .footer-copy {
+        font-size: 13px;
+        color: #2d3a50;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 22px;
+      }
+
+      .footer-links a {
+        font-size: 13px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: var(--green);
+      }
+
+      /* ================= ANIMATIONS ================= */
+
+      @keyframes slide {
+        0% {
+          transform: translateX(0%);
+        }
+        28% {
+          transform: translateX(0%);
+        }
+        33% {
+          transform: translateX(-33.333%);
+        }
+        61% {
+          transform: translateX(-33.333%);
+        }
+        66% {
+          transform: translateX(-66.666%);
+        }
+        94% {
+          transform: translateX(-66.666%);
+        }
+        99% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(0%);
+        }
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.6);
+        }
+      }
+
+      /* fade-in on load */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .overlay h1 {
+        animation: fadeUp 0.7s ease both;
+      }
+      .overlay p {
+        animation: fadeUp 0.7s 0.1s ease both;
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 1024px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 14px 20px;
+        }
+
+        .menu {
+          display: none;
+        }
+
+        .overlay h1 {
+          font-size: 36px;
+          letter-spacing: -0.8px;
+        }
+
+        .overlay p {
+          font-size: 14px;
+        }
+
+        .stats-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-item {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          padding: 24px 20px;
+        }
+
+        .stat-item:last-child {
+          border-bottom: none;
+        }
+
+        .features {
+          padding: 60px 24px;
+        }
+
+        .features h2 {
+          font-size: 30px;
+        }
+
+        .footer {
+          flex-direction: column;
+          text-align: center;
+          padding: 24px;
+        }
+
+        .footer-links {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .overlay h1 {
+          font-size: 28px;
+        }
+
+        .slider {
+          height: 460px;
+        }
+
+        .slide {
+          height: 460px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar">
+      <div class="logo">AptiView:- The SmartHire</div>
+      <div class="menu">
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+        <!--<a href="/admin">Admin</a>-->
+      </div>
+    </div>
+
+    <!-- ================= SLIDER ================= -->
+
+    <div class="slider">
+      <div class="slides">
+        <!-- Slide 1 -->
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop"
+            alt="Students studying"
+            height=""
+          />
+          <div class="overlay">
+            <div class="slide-badge"><span></span> AI-Powered Platform</div>
+            <h1>AI Proctored<br /><em>Online Examination</em></h1>
+            <p>
+              Secure, smart and modern examination platform built for the future
+              of education.
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop"
+            alt="Live monitoring"
+          />
+          <div class="overlay">
+            <div class="slide-badge"><span></span> Real-Time System</div>
+            <h1>Live <em>Monitoring</em><br />System</h1>
+            <p>
+              Admin can monitor all students in real-time during the examination
+              session.
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1400&auto=format&fit=crop"
+            alt="Upload questions"
+          />
+          <div class="overlay">
+            <div class="slide-badge"><span></span> Easy Management</div>
+            <h1>Upload Questions<br /><em>Effortlessly</em></h1>
+            <p>
+              CSV and Excel supported bulk question upload for the admin
+              dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide dots -->
+      <div class="slider-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- ================= STATS STRIP ================= -->
+
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Students Enrolled</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">Uptime Guaranteed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">AI‑1st</div>
+        <div class="stat-label">Proctoring Technology</div>
+      </div>
+    </div>
+
+    <!-- ================= FEATURES ================= -->
+
+    <div class="features">
+      <div class="section-eyebrow">Platform Features</div>
+      <h2>System Features</h2>
+      <p class="subtitle">
+        Everything you need for a modern, secure examination experience.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon green">🎥</div>
+          <h3>Live Webcam Monitoring</h3>
+          <p>
+            Real-time AI-based proctoring with anomaly detection during online
+            examinations.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon blue">📊</div>
+          <h3>Automatic Reports</h3>
+          <p>
+            Generate comprehensive student performance reports instantly after
+            every exam.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon purple">📁</div>
+          <h3>CSV / Excel Upload</h3>
+          <p>
+            Admin can upload bulk questions using standard Excel or CSV file
+            formats.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon amber">🔐</div>
+          <h3>Secure Login System</h3>
+          <p>
+            Student approval workflow with secure multi-factor authentication
+            support.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+      <div class="footer-logo">AptiView:- The SmartHire</div>
+      <div class="footer-copy">
+        © 2026 Online Exam System. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+
+    <!-- ================= SLIDER DOTS JS ================= -->
+
+    <script>
+      const dots = document.querySelectorAll(".dot");
+      const totalSlides = 3;
+      const slideDuration = 15000;
+      const slidePauseDuration = (28 / 100) * slideDuration;
+      const slideTransitionDuration = (5 / 100) * slideDuration;
+      const slideInterval = slidePauseDuration + slideTransitionDuration;
+
+      let currentSlide = 0;
+
+      function updateDots(index) {
+        dots.forEach((d, i) => {
+          d.classList.toggle("active", i === index);
+        });
+      }
+
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateDots(currentSlide);
+      }, slideInterval);
+    </script>
+  </body>
+</html>
