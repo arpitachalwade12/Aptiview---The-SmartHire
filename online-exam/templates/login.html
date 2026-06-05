@@ -1,0 +1,352 @@
+<!-- templates/login.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Online Exam System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --bg-base: #070b14;
+        --bg-card: #111827;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-green: rgba(0, 255, 149, 0.25);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-base);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Background grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 149, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.03) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Ambient glow blobs */
+      body::after {
+        content: "";
+        position: fixed;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 149, 0.07) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ================= CARD ================= */
+
+      .box {
+        position: relative;
+        z-index: 1;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 44px 40px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+        animation: fadeUp 0.5s ease both;
+      }
+
+      /* top green glow line */
+      .box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--green),
+          transparent
+        );
+        border-radius: 20px 20px 0 0;
+      }
+
+      /* ================= LOGO / HEADER ================= */
+
+      .brand {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .brand-logo {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .brand h2 {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+      }
+
+      .brand p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ================= FORM ================= */
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 14px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input[type="email"]::placeholder,
+      input[type="password"]::placeholder {
+        color: var(--text-muted);
+      }
+
+      input[type="email"]:focus,
+      input[type="password"]:focus {
+        border-color: var(--border-green);
+        background: rgba(0, 255, 149, 0.04);
+        box-shadow: 0 0 0 3px rgba(0, 255, 149, 0.08);
+      }
+
+      /* ================= BUTTON ================= */
+
+      button[type="submit"] {
+        width: 100%;
+        padding: 13px;
+        margin-top: 8px;
+        background: linear-gradient(135deg, #00ff95, #00c97a);
+        color: #070b14;
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(0, 255, 149, 0.3);
+      }
+
+      button[type="submit"]:active {
+        transform: translateY(0);
+      }
+
+      /* ================= DIVIDER ================= */
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 24px 0;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .divider span {
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      /* ================= LINKS ================= */
+
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .links a.register {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+      }
+
+      .links a.register:hover {
+        border-color: var(--border-green);
+        color: var(--green);
+        background: rgba(0, 255, 149, 0.05);
+      }
+
+      .links a.admin {
+        background: transparent;
+        border: 1px solid rgba(0, 212, 255, 0.15);
+        color: var(--cyan);
+      }
+
+      .links a.admin:hover {
+        background: rgba(0, 212, 255, 0.06);
+        border-color: rgba(0, 212, 255, 0.35);
+      }
+
+      /* ================= ANIMATION ================= */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 480px) {
+        .box {
+          margin: 20px;
+          padding: 32px 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <div class="brand">
+        <span class="brand-logo">Online Exam</span>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your student account</p>
+      </div>
+
+      <form action="/login_user" method="post">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <button type="submit">Login →</button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+
+      <div class="links">
+        <a href="/register" class="register">New here? Create an account</a>
+        <a href="/admin" class="admin">Go to Admin Dashboard</a>
+      </div>
+    </div>
+  </body>
+</html>

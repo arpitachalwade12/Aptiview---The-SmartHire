@@ -1,0 +1,384 @@
+<!-- templates/manage_questions.html -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Manage Questions | Online Exam System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===== Global ===== */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --red: #ff4d6d;
+        --bg: #070b14;
+        --surface: #111827;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Background Grid */
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(rgba(0, 255, 149, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.02) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+      }
+
+      /* ===== Header ===== */
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 40px;
+        background: rgba(7, 11, 20, 0.95);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(0, 255, 149, 0.1);
+      }
+
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .back-btn {
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .back-btn:hover {
+        color: var(--green);
+        border-color: rgba(0, 255, 149, 0.25);
+        background: rgba(0, 255, 149, 0.05);
+      }
+
+      /* ===== Main ===== */
+
+      .container {
+        max-width: 1300px;
+        margin: auto;
+        padding: 40px;
+      }
+
+      /* Page Title */
+
+      .page-title {
+        margin-bottom: 30px;
+      }
+
+      .page-title h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+      }
+
+      .page-title p {
+        margin-top: 8px;
+        color: var(--muted);
+      }
+
+      /* ===== Table Card ===== */
+
+      .table-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .table-header h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+      }
+
+      .record-count {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ===== Table ===== */
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        background: rgba(0, 255, 149, 0.05);
+      }
+
+      th {
+        padding: 16px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+
+      td {
+        padding: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        vertical-align: middle;
+      }
+
+      tbody tr {
+        transition: 0.25s;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      tbody tr:hover td {
+        color: var(--text);
+      }
+
+      .id-cell {
+        font-weight: 700;
+        color: #64748b;
+      }
+
+      .subject-pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: rgba(0, 212, 255, 0.08);
+        border: 1px solid rgba(0, 212, 255, 0.15);
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .question-cell {
+        max-width: 500px;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+
+      .answer-pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: rgba(0, 255, 149, 0.08);
+        border: 1px solid rgba(0, 255, 149, 0.15);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* ===== Buttons ===== */
+
+      .btn-delete {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: rgba(255, 77, 109, 0.12);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+        color: var(--red);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn-delete:hover {
+        background: rgba(255, 77, 109, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .bottom-actions {
+        margin-top: 25px;
+      }
+
+      .btn-back-main {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        color: #071018;
+        transition: 0.3s;
+      }
+
+      .btn-back-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 255, 149, 0.25);
+      }
+
+      /* Empty State */
+
+      .empty {
+        padding: 60px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* ===== Responsive ===== */
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 15px 20px;
+        }
+
+        .container {
+          padding: 20px;
+        }
+
+        .page-title h1 {
+          font-size: 30px;
+        }
+
+        th,
+        td {
+          padding: 12px;
+        }
+
+        .question-cell {
+          min-width: 280px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+
+    <div class="header">
+      <div class="logo">Online Exam</div>
+      <a href="/admin" class="back-btn">← Dashboard</a>
+    </div>
+
+    <!-- Main -->
+
+    <div class="container">
+      <div class="page-title">
+        <h1>Manage Questions</h1>
+        <p>View and manage uploaded examination questions</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h2>📋 Question Database</h2>
+          <div class="record-count">{{ rows|length }} Questions</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% if rows %} {% for r in rows %}
+
+              <tr>
+                <td>
+                  <span class="id-cell"> #{{ r[0] }} </span>
+                </td>
+
+                <td>
+                  <span class="subject-pill"> {{ r[1] }} </span>
+                </td>
+
+                <td class="question-cell">{{ r[2] }}</td>
+
+                <td>
+                  <span class="answer-pill"> {{ r[7] }} </span>
+                </td>
+
+                <td>
+                  <a href="/delete_question/{{r[0]}}" class="btn-delete">
+                    🗑 Delete
+                  </a>
+                </td>
+              </tr>
+
+              {% endfor %} {% else %}
+
+              <tr>
+                <td colspan="5">
+                  <div class="empty">📭 No questions available</div>
+                </td>
+              </tr>
+
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- <div class="bottom-actions">
+        <a href="/admin" class="btn-back-main"> ← Back to Admin Panel </a>
+      </div> -->
+    </div>
+  </body>
+</html>

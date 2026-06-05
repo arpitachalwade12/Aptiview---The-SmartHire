@@ -1,0 +1,74 @@
+<!-- templates/student_report.html -->
+
+<!doctype html>
+<html>
+  <head>
+    <title>Student Report</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #0f2027;
+        padding: 20px;
+        color: white;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        color: black;
+      }
+
+      th {
+        background: #28a745;
+        padding: 10px;
+      }
+
+      td {
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+      }
+
+      .btn {
+        padding: 8px 14px;
+        background: #17a2b8;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Student Exam History</h1>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+
+      {% for r in rows %}
+      <tr>
+        <td>{{r[0]}}</td>
+        <td>{{r[2]}}</td>
+        <td>{{r[3]}}</td>
+        <td>{{r[4]}}</td>
+        <td>{{r[5]}}</td>
+        <td>{{r[6]}}</td>
+        <td>{{r[7]}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br />
+    <a href="/reports" class="btn">Back</a>
+  </body>
+</html>

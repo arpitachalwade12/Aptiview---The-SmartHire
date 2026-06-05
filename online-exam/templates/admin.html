@@ -1,0 +1,794 @@
+<!-- templates/admin.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Online Exam System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --red: #ff4d6d;
+        --amber: #f59e0b;
+        --blue: #3b82f6;
+        --bg-base: #070b14;
+        --bg-surface: #0d1117;
+        --bg-card: #111827;
+        --bg-card-hover: #141f2e;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-green: rgba(0, 255, 149, 0.2);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-base);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Background grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 149, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.025) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ================= HEADER ================= */
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgba(7, 11, 20, 0.95);
+        border-bottom: 1px solid rgba(0, 255, 149, 0.1);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .admin-badge {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px;
+        background: rgba(0, 212, 255, 0.08);
+        border: 1px solid rgba(0, 212, 255, 0.18);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cyan);
+      }
+
+      .admin-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: pulse-dot 1.8s ease-in-out infinite;
+      }
+
+      /* ================= CONTAINER ================= */
+
+      .container {
+        position: relative;
+        z-index: 1;
+        padding: 36px 40px 60px;
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      /* ================= SECTION CARD ================= */
+
+      .section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .section:nth-child(1) {
+        animation-delay: 0.04s;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.16s;
+      }
+      .section:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 28px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .section-header h2 {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-header h2 .icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+
+      .icon.green-icon {
+        background: rgba(0, 255, 149, 0.12);
+      }
+      .icon.blue-icon {
+        background: rgba(59, 130, 246, 0.12);
+      }
+      .icon.amber-icon {
+        background: rgba(245, 158, 11, 0.12);
+      }
+      .icon.cyan-icon {
+        background: rgba(0, 212, 255, 0.12);
+      }
+      .icon.red-icon {
+        background: rgba(255, 77, 109, 0.12);
+      }
+
+      .section-body {
+        padding: 24px 28px;
+      }
+
+      /* ================= TABLE ================= */
+
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+
+      thead tr {
+        background: rgba(0, 255, 149, 0.06);
+        border-bottom: 1px solid var(--border-green);
+      }
+
+      th {
+        padding: 13px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--green);
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-secondary);
+        vertical-align: middle;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text-primary);
+      }
+
+      td img {
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        display: block;
+      }
+
+      /* ================= STATUS BADGES ================= */
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .status-pending {
+        background: rgba(245, 158, 11, 0.12);
+        color: var(--amber);
+        border: 1px solid rgba(245, 158, 11, 0.2);
+      }
+      .status-approved {
+        background: rgba(0, 255, 149, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(0, 255, 149, 0.2);
+      }
+      .status-blocked {
+        background: rgba(255, 77, 109, 0.1);
+        color: var(--red);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+      }
+      .status-admin {
+        background: rgba(0, 212, 255, 0.1);
+        color: var(--cyan);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+      }
+
+      /* ================= ACTION BUTTONS ================= */
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+        white-space: nowrap;
+        font-family: var(--font-body);
+        cursor: pointer;
+      }
+
+      .btn-approve {
+        background: rgba(0, 255, 149, 0.1);
+        color: var(--green);
+        border-color: rgba(0, 255, 149, 0.25);
+      }
+      .btn-approve:hover {
+        background: rgba(0, 255, 149, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .btn-block {
+        background: rgba(255, 77, 109, 0.1);
+        color: var(--red);
+        border-color: rgba(255, 77, 109, 0.25);
+      }
+      .btn-block:hover {
+        background: rgba(255, 77, 109, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .btn-blue {
+        background: rgba(59, 130, 246, 0.1);
+        color: #60a5fa;
+        border-color: rgba(59, 130, 246, 0.25);
+      }
+      .btn-blue:hover {
+        background: rgba(59, 130, 246, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .btn-logout-sm {
+        background: rgba(255, 77, 109, 0.08);
+        color: var(--red);
+        border-color: rgba(255, 77, 109, 0.2);
+      }
+      .btn-logout-sm:hover {
+        background: rgba(255, 77, 109, 0.15);
+        transform: translateY(-1px);
+      }
+
+      .btn-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* ================= FORM ================= */
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: end;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .form-group label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      select,
+      input[type="file"] {
+        width: 100%;
+        padding: 11px 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+      }
+
+      .select-wrap {
+        position: relative;
+      }
+
+      .select-wrap::after {
+        content: "▾";
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 12px;
+        pointer-events: none;
+      }
+
+      select:focus,
+      input[type="file"]:focus {
+        border-color: var(--border-green);
+        box-shadow: 0 0 0 3px rgba(0, 255, 149, 0.08);
+      }
+
+      select option {
+        background: #111827;
+        color: var(--text-primary);
+      }
+
+      input[type="file"] {
+        color: var(--text-secondary);
+      }
+
+      input[type="file"]::file-selector-button {
+        padding: 6px 14px;
+        background: rgba(0, 255, 149, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(0, 255, 149, 0.25);
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 10px;
+        font-family: var(--font-body);
+        transition: background 0.2s;
+      }
+
+      input[type="file"]::file-selector-button:hover {
+        background: rgba(0, 255, 149, 0.18);
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, var(--green), #00c97a);
+        color: #070b14;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        letter-spacing: 0.2px;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(0, 255, 149, 0.28);
+      }
+
+      /* ================= LIVE AREA ================= */
+
+      #liveArea {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .live-pulse {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .live-pulse .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: pulse-dot 1.4s ease-in-out infinite;
+      }
+
+      /* ================= QUICK ACTION LINKS ================= */
+
+      .quick-links {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: all 0.2s;
+      }
+
+      .quick-link:hover {
+        border-color: var(--border-green);
+        color: var(--green);
+        background: rgba(0, 255, 149, 0.05);
+        transform: translateY(-2px);
+      }
+
+      .quick-link .ql-icon {
+        font-size: 18px;
+      }
+
+      /* ================= ANIMATIONS ================= */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.6);
+        }
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 14px 20px;
+        }
+        .container {
+          padding: 20px 16px 40px;
+        }
+        .section-header,
+        .section-body {
+          padding: 16px 18px;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .quick-links {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+      <div class="logo">Admin Dashboard</div>
+      <div class="admin-badge">
+        <span class="dot"></span>
+        Administrator
+      </div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+      <!-- ===== USER MANAGEMENT ===== -->
+      <div class="section">
+        <div class="section-header">
+          <h2>
+            <span class="icon green-icon">👥</span>
+            User Management
+          </h2>
+        </div>
+
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Photo</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for u in users %}
+                <tr>
+                  <td>#{{ u[0] }}</td>
+                  <td style="font-weight: 600; color: var(--text-primary)">
+                    {{ u[1] }}
+                  </td>
+                  <td>{{ u[2] }}</td>
+                  <td>
+                    <img
+                      src="{{ u[6] }}"
+                      width="60"
+                      height="60"
+                      style="object-fit: cover"
+                    />
+                  </td>
+                  <td>
+                    {% if u[7] == 'pending' %}
+                    <span class="status-badge status-pending">⏳ Pending</span>
+                    {% elif u[7] == 'approved' %}
+                    <span class="status-badge status-approved">✓ Approved</span>
+                    {% elif u[7] == 'blocked' %}
+                    <span class="status-badge status-blocked">✕ Blocked</span>
+                    {% elif u[7] == 'admin' %}
+                    <span class="status-badge status-admin">⚡ Admin</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div class="btn-actions">
+                      {% if u[7] == 'pending' %}
+                      <a href="/approve/{{ u[0] }}" class="btn btn-approve"
+                        >✓ Approve</a
+                      >
+                      <a href="/block/{{ u[0] }}" class="btn btn-block"
+                        >✕ Block</a
+                      >
+
+                      {% elif u[7] == 'approved' %}
+                      <a href="/block/{{ u[0] }}" class="btn btn-block"
+                        >✕ Block</a
+                      >
+
+                      {% elif u[7] == 'blocked' %}
+                      <a href="/approve/{{ u[0] }}" class="btn btn-approve"
+                        >↩ Unblock</a
+                      >
+
+                      {% elif u[7] == 'admin' %}
+                      <a href="/logout" class="btn btn-logout-sm">⎋ Logout</a>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== QUESTION UPLOAD ===== -->
+      <div class="section">
+        <div class="section-header">
+          <h2>
+            <span class="icon amber-icon">📁</span>
+            Upload Question Paper
+          </h2>
+        </div>
+
+        <div class="section-body">
+          <form
+            action="/upload_questions"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="subject">Select Subject</label>
+                <div class="select-wrap">
+                  <select id="subject" name="subject">
+                    <option>Reasoning</option>
+                    <option>Maths</option>
+                    <option>Logic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="file">CSV / Excel File</label>
+                <input
+                  type="file"
+                  id="file"
+                  name="file"
+                  accept=".csv,.xlsx,.xls"
+                  required
+                />
+              </div>
+            </div>
+            <br />
+            <button type="submit" class="btn-submit">⬆ Preview Upload</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== QUESTION MANAGEMENT ===== -->
+      <div class="section">
+        <div class="section-header">
+          <h2>
+            <span class="icon blue-icon">📝</span>
+            Question Management
+          </h2>
+        </div>
+
+        <div class="section-body">
+          <div class="quick-links">
+            <a href="/manage_questions" class="quick-link">
+              <span class="ql-icon">📋</span>
+              Manage Questions &amp; Answers
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS ===== -->
+      <div class="section">
+        <div class="section-header">
+          <h2>
+            <span class="icon cyan-icon">📊</span>
+            Student Reports
+          </h2>
+        </div>
+
+        <div class="section-body">
+          <div class="quick-links">
+            <a href="/reports" class="quick-link">
+              <span class="ql-icon">📈</span>
+              View All Reports
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LIVE MONITOR ===== -->
+      <div class="section">
+        <div class="section-header">
+          <h2>
+            <span class="icon red-icon">🎥</span>
+            Live Exam Monitoring
+          </h2>
+          <div class="live-pulse"><span class="dot"></span> Live</div>
+        </div>
+
+        <div class="section-body">
+          <div id="liveArea">
+            <div class="live-pulse">
+              <span class="dot"></span>
+              Loading live data...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+      function loadLive() {
+        fetch("/admin_live")
+          .then((r) => r.text())
+          .then((data) => {
+            document.getElementById("liveArea").innerHTML = data;
+          })
+          .catch(() => {
+            document.getElementById("liveArea").innerHTML =
+              '<div class="live-pulse"><span class="dot"></span> Waiting for active exams...</div>';
+          });
+      }
+      setInterval(loadLive, 2000);
+      loadLive();
+    </script>
+  </body>
+</html>

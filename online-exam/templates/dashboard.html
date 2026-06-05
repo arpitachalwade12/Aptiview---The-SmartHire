@@ -1,0 +1,522 @@
+<!-- templates/dashboard.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Online Exam System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --red: #ff4d6d;
+        --bg-base: #070b14;
+        --bg-surface: #0d1117;
+        --bg-card: #111827;
+        --bg-card-hover: #141f2e;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-green: rgba(0, 255, 149, 0.2);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-base);
+        min-height: 100vh;
+        color: var(--text-primary);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Background grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 149, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.025) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Ambient glow top */
+      body::after {
+        content: "";
+        position: fixed;
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 149, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ================= HEADER ================= */
+
+      .header {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 48px;
+        background: rgba(7, 11, 20, 0.92);
+        border-bottom: 1px solid rgba(0, 255, 149, 0.1);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.3px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .user-badge {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 14px;
+        background: rgba(0, 255, 149, 0.07);
+        border: 1px solid rgba(0, 255, 149, 0.15);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--green);
+      }
+
+      .user-badge .avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #070b14;
+      }
+
+      .btn-logout {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        background: rgba(255, 77, 109, 0.1);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+        border-radius: 8px;
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: var(--font-body);
+      }
+
+      .btn-logout:hover {
+        background: rgba(255, 77, 109, 0.18);
+        border-color: rgba(255, 77, 109, 0.4);
+        transform: translateY(-1px);
+      }
+
+      /* ================= CONTAINER ================= */
+
+      .container {
+        position: relative;
+        z-index: 1;
+        padding: 60px 50px 40px;
+        text-align: center;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* ================= WELCOME ================= */
+
+      .welcome-section {
+        margin-bottom: 52px;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .welcome-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        color: var(--green);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .welcome {
+        font-family: var(--font-display);
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        line-height: 1.15;
+      }
+
+      .welcome em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .sub {
+        font-size: 15px;
+        color: var(--text-muted);
+        max-width: 420px;
+        margin: 0 auto;
+        line-height: 1.7;
+      }
+
+      /* ================= SUBJECT CARDS ================= */
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+        max-width: 920px;
+        margin: 0 auto 50px;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 36px 28px 30px;
+        border-radius: 20px;
+        transition:
+          transform 0.28s ease,
+          border-color 0.28s ease,
+          background 0.28s ease,
+          box-shadow 0.28s ease;
+        cursor: pointer;
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.19s;
+      }
+
+      /* top glow line */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--green),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.28s;
+        border-radius: 20px 20px 0 0;
+      }
+
+      /* ambient bottom glow */
+      .card::after {
+        content: "";
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 80px;
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 149, 0.1),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.28s;
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        border-color: var(--border-green);
+        background: var(--bg-card-hover);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .card:hover::before,
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .card-emoji {
+        font-size: 36px;
+        margin-bottom: 18px;
+        display: block;
+        line-height: 1;
+      }
+
+      .card-subject {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 8px;
+      }
+
+      .card h3 {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+        letter-spacing: -0.3px;
+      }
+
+      .card p {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+
+      .card-meta {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .meta-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 11px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: linear-gradient(135deg, var(--green), #00c97a);
+        color: #070b14;
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 13px;
+        border-radius: 9px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        letter-spacing: 0.2px;
+      }
+
+      .card a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(0, 255, 149, 0.3);
+      }
+
+      /* ================= FOOTER ================= */
+
+      .footer {
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 12px;
+        padding-bottom: 30px;
+        letter-spacing: 0.3px;
+      }
+
+      .footer span {
+        color: var(--green);
+      }
+
+      /* ================= ANIMATIONS ================= */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 14px 20px;
+        }
+
+        .container {
+          padding: 40px 20px 30px;
+        }
+
+        .welcome {
+          font-size: 30px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .user-badge {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .welcome {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+      <div class="logo">Online Exam</div>
+      <div class="header-right">
+        <div class="user-badge">
+          <div class="avatar">{{ name[0] | upper }}</div>
+          {{ name }}
+        </div>
+        <a href="/logout" class="btn-logout">⎋ Logout</a>
+      </div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+      <!-- Welcome -->
+      <div class="welcome-section">
+        <div class="welcome-eyebrow">Student Portal</div>
+        <div class="welcome">Welcome back, <em>{{ name }}</em></div>
+        <div class="sub">
+          Choose your subject below and begin your secure AI-proctored
+          examination.
+        </div>
+      </div>
+
+      <!-- Subject Cards -->
+      <div class="cards">
+        <div class="card">
+          <span class="card-emoji">🧠</span>
+          <div class="card-subject">Aptitude</div>
+          <h3>Reasoning</h3>
+          <p>
+            Logical aptitude and reasoning skills test with timed questions.
+          </p>
+          <div class="card-meta">
+            <span class="meta-tag">⏱ 20 mins</span>
+            <span class="meta-tag">📝 20 Qs</span>
+          </div>
+          <a href="/exam/Reasoning">Start Exam →</a>
+        </div>
+
+        <div class="card">
+          <span class="card-emoji">➗</span>
+          <div class="card-subject">Quantitative</div>
+          <h3>Maths</h3>
+          <p>
+            Arithmetic, algebra and calculations exam covering core concepts.
+          </p>
+          <div class="card-meta">
+            <span class="meta-tag">⏱ 20 mins</span>
+            <span class="meta-tag">📝 20 Qs</span>
+          </div>
+          <a href="/exam/Maths">Start Exam →</a>
+        </div>
+
+        <div class="card">
+          <span class="card-emoji">💡</span>
+          <div class="card-subject">Analytical</div>
+          <h3>Logic</h3>
+          <p>
+            Problem solving and analytical thinking test with real-world
+            scenarios.
+          </p>
+          <div class="card-meta">
+            <span class="meta-tag">⏱ 20 mins</span>
+            <span class="meta-tag">📝 20 Qs</span>
+          </div>
+          <a href="/exam/Logic">Start Exam →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+      Powered by <span>AI Proctored Examination System</span> · © 2026
+    </div>
+  </body>
+</html>

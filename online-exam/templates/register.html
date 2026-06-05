@@ -1,0 +1,509 @@
+<!-- templates/register.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — Online Exam System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green: #00ff95;
+        --cyan: #00d4ff;
+        --bg-base: #070b14;
+        --bg-card: #111827;
+        --bg-input: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.07);
+        --border-green: rgba(0, 255, 149, 0.25);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #475569;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-base);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 16px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Background grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 149, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 149, 0.03) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Ambient glow */
+      body::after {
+        content: "";
+        position: fixed;
+        top: -180px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 149, 0.07) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ================= CARD ================= */
+
+      .container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 460px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px 36px;
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+        animation: fadeUp 0.5s ease both;
+      }
+
+      /* top glow line */
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--green),
+          transparent
+        );
+        border-radius: 20px 20px 0 0;
+      }
+
+      /* ================= HEADER ================= */
+
+      .brand {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .brand-logo {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--green), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        margin-bottom: 16px;
+      }
+
+      .brand h1 {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+      }
+
+      .brand p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ================= FORM GROUPS ================= */
+
+      .form-group {
+        margin-bottom: 14px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 14px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      input::placeholder {
+        color: var(--text-muted);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--border-green);
+        background: rgba(0, 255, 149, 0.04);
+        box-shadow: 0 0 0 3px rgba(0, 255, 149, 0.08);
+      }
+
+      /* Select arrow */
+      .select-wrap {
+        position: relative;
+      }
+
+      .select-wrap::after {
+        content: "▾";
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 13px;
+        pointer-events: none;
+      }
+
+      select option {
+        background: #111827;
+        color: var(--text-primary);
+      }
+
+      /* ================= CAMERA SECTION ================= */
+
+      .camera-section {
+        margin-bottom: 14px;
+      }
+
+      .camera-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .camera-label .cam-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse-dot 1.8s ease-in-out infinite;
+      }
+
+      .video-wrapper {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-green);
+        background: #0a0e1a;
+      }
+
+      video {
+        width: 100%;
+        display: block;
+        border-radius: 12px;
+      }
+
+      .video-overlay-tag {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 255, 149, 0.12);
+        border: 1px solid rgba(0, 255, 149, 0.3);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--green);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      canvas {
+        display: none;
+      }
+
+      /* ================= BUTTON ================= */
+
+      .btn-register {
+        width: 100%;
+        padding: 13px;
+        margin-top: 6px;
+        background: linear-gradient(135deg, #00ff95, #00c97a);
+        color: #070b14;
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(0, 255, 149, 0.3);
+      }
+
+      .btn-register:active {
+        transform: translateY(0);
+      }
+
+      /* ================= FOOTER LINK ================= */
+
+      .link {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .link a {
+        color: var(--green);
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s;
+      }
+
+      .link a:hover {
+        opacity: 0.8;
+      }
+
+      /* ================= DIVIDER ================= */
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0 16px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .divider span {
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* ================= ANIMATIONS ================= */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.6);
+        }
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="brand">
+        <span class="brand-logo">Online Exam</span>
+        <h1>Create Account</h1>
+        <p>Register to access the examination portal</p>
+      </div>
+
+      <form action="/save_user" method="post">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <!-- Mobile -->
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input
+            type="text"
+            id="mobile"
+            name="mobile"
+            placeholder="Enter mobile number"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+          />
+        </div>
+
+        <!-- Course -->
+        <div class="form-group">
+          <label for="course">Select Course</label>
+          <div class="select-wrap">
+            <select id="course" name="course" required>
+              <option value="">Choose your course</option>
+              <option>Reasoning</option>
+              <option>Maths</option>
+              <option>Logic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"><span>Live Camera Capture</span></div>
+
+        <!-- Camera -->
+        <div class="camera-section">
+          <div class="camera-label">
+            <span class="cam-dot"></span>
+            Face Verification
+          </div>
+          <div class="video-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <div class="video-overlay-tag">Live Camera</div>
+          </div>
+          <canvas id="canvas"></canvas>
+          <input type="hidden" name="photo" id="photo" />
+        </div>
+
+        <!-- Submit -->
+        <button type="button" class="btn-register" onclick="captureAndSubmit()">
+          Register Now →
+        </button>
+      </form>
+
+      <div class="link">Already registered? <a href="/">Login Here</a></div>
+    </div>
+
+    <script>
+      let video = document.getElementById("video");
+      let canvas = document.getElementById("canvas");
+
+      navigator.mediaDevices
+        .getUserMedia({ video: true })
+        .then((stream) => {
+          video.srcObject = stream;
+        })
+        .catch((err) => {
+          console.warn("Camera not available:", err);
+        });
+
+      function captureAndSubmit() {
+        canvas.width = 320;
+        canvas.height = 240;
+        let ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, 320, 240);
+        let img = canvas.toDataURL("image/jpeg", 0.5);
+        document.getElementById("photo").value = img;
+        document.querySelector("form").submit();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+flask
+opencv-python
+mysql-connector-python
+pandas
+pip install flask mysql-connector-python
+pip install pandas openpyxl
+pip install pandas openpyxl

@@ -1,0 +1,134 @@
+<!-- templates/preview_questions.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Preview Question Paper</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f2027;
+padding:20px;
+color:white;
+}
+
+h1{
+margin-bottom:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+}
+
+th{
+background:#00c6ff;
+padding:10px;
+}
+
+td{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+
+input{
+width:100%;
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.btn{
+padding:12px 18px;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+margin-right:10px;
+color:white;
+}
+
+.save{
+background:#28a745;
+}
+
+.cancel{
+background:#dc3545;
+text-decoration:none;
+display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Preview Question Paper (Editable)</h1>
+<h3>Subject : {{subject}}</h3>
+
+<form action="/confirm_upload" method="post">
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Question</th>
+<th>Option1</th>
+<th>Option2</th>
+<th>Option3</th>
+<th>Option4</th>
+<th>Answer</th>
+</tr>
+
+{% for r in rows %}
+
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td>
+<input type="text" name="question[]" value="{{r.question}}">
+</td>
+
+<td>
+<input type="text" name="op1[]" value="{{r.op1}}">
+</td>
+
+<td>
+<input type="text" name="op2[]" value="{{r.op2}}">
+</td>
+
+<td>
+<input type="text" name="op3[]" value="{{r.op3}}">
+</td>
+
+<td>
+<input type="text" name="op4[]" value="{{r.op4}}">
+</td>
+
+<td>
+<input type="text" name="answer[]" value="{{r.answer}}">
+</td>
+
+<input type="hidden" name="subject[]" value="{{r.subject}}">
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<button type="submit" class="btn save">
+Confirm Save
+</button>
+
+<a href="/admin" class="btn cancel">
+Cancel
+</a>
+
+</form>
+
+</body>
+</html>

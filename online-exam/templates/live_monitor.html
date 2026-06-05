@@ -1,0 +1,148 @@
+<!-- templates/live_monitor.html -->
+
+<style>
+.live-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+border-radius:10px;
+overflow:hidden;
+}
+
+.live-table th{
+background:#00c6ff;
+padding:12px;
+}
+
+.live-table td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+vertical-align:middle;
+}
+
+.live-img{
+width:220px;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+border:3px solid #00c6ff;
+background:#ddd;
+}
+
+.btn{
+padding:10px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+margin:4px;
+}
+
+.alert-btn{
+background:orange;
+}
+
+.block-btn{
+background:red;
+}
+</style>
+
+<table class="live-table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Subject</th>
+<th>Live Camera</th>
+<th>Control</th>
+</tr>
+
+{% for s in live_users %}
+
+<tr>
+
+<td>{{s.id}}</td>
+
+<td>
+{{s.name}}
+</td>
+
+<td>
+{{s.subject}}
+</td>
+
+<td>
+
+{% if s.frame %}
+
+<img
+src="{{s.frame}}"
+class="live-img"
+>
+
+{% else %}
+
+<div class="live-img"
+style="
+display:flex;
+align-items:center;
+justify-content:center;
+">
+Waiting...
+</div>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<button
+class="btn alert-btn"
+onclick="sendAlert({{s.id}})">
+Alert
+</button>
+
+<button
+class="btn block-btn"
+onclick="blockUser({{s.id}})">
+Block
+</button>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<script>
+
+function sendAlert(id){
+
+fetch('/alert_user/' + id)
+.then(()=>{
+alert("Warning Sent");
+});
+
+}
+
+function blockUser(id){
+
+if(confirm("Block this student?")){
+
+fetch('/block/' + id)
+.then(()=>{
+alert("Student Blocked");
+location.reload();
+});
+
+}
+
+}
+
+</script>

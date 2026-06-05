@@ -1,0 +1,384 @@
+<!-- templates/exam.html -->
+<!doctype html>
+<html>
+  <head>
+    <title>{{subject}} Exam</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+
+      body {
+        background: #0f2027;
+        color: white;
+        padding: 20px;
+      }
+
+      .main {
+        display: flex;
+        gap: 20px;
+      }
+
+      .left {
+        width: 70%;
+      }
+
+      .right {
+        width: 30%;
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+      }
+
+      .box {
+        background: #203a43;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+      }
+
+      .question {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      .option {
+        display: block;
+        padding: 12px;
+        background: #2c5364;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .option:hover {
+        background: #355c70;
+      }
+
+      .timer {
+        font-size: 32px;
+        font-weight: bold;
+        text-align: center;
+        color: #00ff95;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        font-size: 20px;
+        border: none;
+        background: #28a745;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #23913d;
+      }
+
+      video {
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      #status {
+        margin-top: 10px;
+        text-align: center;
+        font-weight: bold;
+        color: #ffc107;
+      }
+
+      canvas {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>{{subject}} Exam</h1>
+    <br />
+
+    <div class="main">
+      <!-- LEFT SIDE -->
+      <div class="left">
+        <div class="box">
+          <div class="timer" id="timer">20:00</div>
+        </div>
+
+        <form id="examForm">
+          {% for q in questions %}
+
+          <div class="box">
+            <div class="question">Q{{loop.index}}. {{q[2]}}</div>
+
+            <label class="option">
+              <input type="radio" name="q{{loop.index}}" value="{{q[3]}}" />
+              {{q[3]}}
+            </label>
+
+            <label class="option">
+              <input type="radio" name="q{{loop.index}}" value="{{q[4]}}" />
+              {{q[4]}}
+            </label>
+
+            <label class="option">
+              <input type="radio" name="q{{loop.index}}" value="{{q[5]}}" />
+              {{q[5]}}
+            </label>
+
+            <label class="option">
+              <input type="radio" name="q{{loop.index}}" value="{{q[6]}}" />
+              {{q[6]}}
+            </label>
+
+            <input type="hidden" name="ans{{loop.index}}" value="{{q[7]}}" />
+          </div>
+
+          {% endfor %}
+
+          <button type="button" onclick="submitExam()">Submit Exam</button>
+        </form>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="right">
+        <div class="box">
+          <h2>Live Camera</h2>
+          <br />
+
+          <video id="video" autoplay muted></video>
+          <canvas id="canvas"></canvas>
+
+          <div id="status">Monitoring...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      // ========================================
+      // TOTAL QUESTIONS
+      // ========================================
+
+      let totalQuestions = {{questions|length}};
+      let time = 1200;
+
+
+      // ========================================
+      // TIMER
+      // ========================================
+
+      setInterval(function(){
+
+      time--;
+
+      let m = Math.floor(time/60);
+      let s = time%60;
+
+      if(m<10) m="0"+m;
+      if(s<10) s="0"+s;
+
+      document.getElementById("timer").innerHTML = m+":"+s;
+
+      if(time<=0){
+      submitExam();
+      }
+
+      },1000);
+
+
+      // ========================================
+      // CAMERA START
+      // ========================================
+
+      let video = document.getElementById("video");
+      let canvas = document.getElementById("canvas");
+      let ctx = canvas.getContext("2d");
+
+      navigator.mediaDevices.getUserMedia({video:true})
+      .then(stream=>{
+      video.srcObject = stream;
+      });
+
+
+      // ========================================
+      // LESS STRICT MOVEMENT DETECTION
+      // ========================================
+
+      let previous = null;
+      let warning = 0;
+      let stableCount = 0;
+
+      setInterval(function(){
+
+      canvas.width = 320;
+      canvas.height = 240;
+
+      if(video.videoWidth == 0){
+      return;
+      }
+
+      ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+      let current = ctx.getImageData(
+      0,0,canvas.width,canvas.height
+      ).data;
+
+      if(previous){
+
+      let diff = 0;
+
+      for(let i=0;i<current.length;i+=180){
+
+      if(Math.abs(current[i]-previous[i]) > 60){
+      diff++;
+      }
+
+      }
+
+      // only major movement
+      if(diff > 320){
+
+      warning++;
+
+      document.getElementById("status").innerHTML =
+      "Movement Warning : " + warning + "/3";
+
+      if(warning >= 3){
+
+      alert("Too Much Suspicious Movement");
+      window.location='/logout';
+
+      }
+
+      }else{
+
+      stableCount++;
+
+      document.getElementById("status").innerHTML =
+      "Monitoring...";
+
+      if(stableCount >= 3 && warning > 0){
+      warning--;
+      stableCount = 0;
+      }
+
+      }
+
+      }
+
+      previous = current;
+
+
+      // send frame to server
+
+      let img = canvas.toDataURL("image/png");
+
+      let form = new FormData();
+      form.append("image",img);
+
+      fetch('/check_frame',{
+      method:'POST',
+      body:form
+      })
+      .then(r=>r.json())
+      .then(data=>{
+
+      if(data.status=="alert"){
+      alert(data.message);
+      }
+
+      if(data.status=="blocked"){
+      alert("Blocked By Admin");
+      window.location='/logout';
+      }
+
+      });
+
+      },3000);
+
+
+      // ========================================
+      // SUBMIT EXAM
+      // ========================================
+
+      function submitExam(){
+
+      let score = 0;
+
+      for(let i=1;i<=totalQuestions;i++){
+
+      let selected = document.querySelector(
+      'input[name="q'+i+'"]:checked'
+      );
+
+      let correct = document.querySelector(
+      'input[name="ans'+i+'"]'
+      ).value;
+
+      if(selected){
+
+      if(selected.value == correct){
+      score++;
+      }
+
+      }
+
+      }
+
+      let status = "Fail";
+
+      if(score >= Math.ceil(totalQuestions/2)){
+      status = "Pass";
+      }
+
+      let form = new FormData();
+
+      form.append("subject","{{subject}}");
+      form.append("score",score);
+      form.append("total",totalQuestions);
+      form.append("status",status);
+
+      fetch('/save_result',{
+      method:'POST',
+      body:form
+      });
+
+      let win = window.open("","_blank");
+
+      win.document.write(`
+      <html>
+      <head>
+      <title>Result</title>
+      <style>
+      body{
+      font-family:Arial;
+      background:#0f2027;
+      color:white;
+      text-align:center;
+      padding-top:100px;
+      }
+      h1{font-size:45px;}
+      h2{font-size:35px;color:#00ff95;}
+      </style>
+      </head>
+      <body>
+      <h1>Exam Submitted</h1>
+      <h2>Score : ${score}/${totalQuestions}</h2>
+      <h2>Status : ${status}</h2>
+      </body>
+      </html>
+      `);
+
+      window.location='/dashboard';
+
+      }
+    </script>
+  </body>
+</html>
